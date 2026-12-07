@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a23">
+  <title>Cartelier - Everyday Objects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cartelier home">
+      <span class="brand-mark">C</span>
+      <span>Cartelier</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="active" href="#shop">Shop</a>
+      <a href="#categories">Collections</a>
+      <a href="#story">Our story</a>
+    </nav>
+    <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Open shopping cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 7H6M10 20h.01M18 20h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Cart</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="shop">
+      <div>
+        <p class="eyebrow">Curated essentials</p>
+        <h1>Objects for<br>your everyday.</h1>
+        <p class="hero-copy">Thoughtfully selected pieces that make daily rituals feel a little more special.</p>
+        <a class="hero-link" href="#catalogue">Explore the collection <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Featured desk lamp and cup">
+        <div class="sun"></div>
+        <div class="lamp">
+          <div class="lamp-shade"></div>
+          <div class="lamp-arm"></div>
+          <div class="lamp-base"></div>
+        </div>
+        <div class="cup"><span></span></div>
+        <div class="book book-one"></div>
+        <div class="book book-two"></div>
+      </div>
+    </section>
+
+    <section class="catalogue" id="catalogue">
+      <div class="catalogue-heading">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2>Everyday favourites</h2>
+        </div>
+        <div class="filters" id="categoryFilters" aria-label="Filter products"></div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="story" id="story">
+      <p class="eyebrow">Made for living</p>
+      <p>Small details. Better routines. Products chosen to be useful, beautiful, and loved for longer.</p>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <section class="cart-content" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="cart-header">
+        <div>
+          <p class="eyebrow">Your selection</p>
+          <h2 id="cartTitle">Shopping cart</h2>
+        </div>
+        <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">×</button>
+      </header>
+      <div class="cart-items" id="cartItems"></div>
+      <footer class="cart-footer">
+        <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+        <div class="summary-row"><span>Delivery</span><strong id="delivery">₹0</strong></div>
+        <div class="summary-row total-row"><span>Total</span><strong id="grandTotal">₹0</strong></div>
+        <button class="checkout-button" id="checkoutButton" type="button">Preview checkout <span>→</span></button>
+        <p class="demo-note">Demonstration only — no payment is taken.</p>
+      </footer>
+    </section>
+  </aside>
+
+  <dialog class="checkout-modal" id="checkoutModal">
+    <button class="modal-close" id="closeModal" type="button" aria-label="Close checkout preview">×</button>
+    <p class="eyebrow">Demo checkout</p>
+    <h2>Order preview</h2>
+    <div class="checkout-list" id="checkoutList"></div>
+    <div class="checkout-total">
+      <span>Order total</span>
+      <strong id="checkoutTotal">₹0</strong>
+    </div>
+    <p class="modal-note">This is a practice app. No payment or personal details are required.</p>
+    <button class="checkout-button" id="finishButton" type="button">Continue browsing</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
